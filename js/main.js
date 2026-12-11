@@ -47,7 +47,6 @@
   $('route').innerHTML = steps.map((s, i) => `
     <li class="rv"><div class="stop">${i + 1}</div><h3>${s.t}</h3><p>${s.d}</p></li>`).join('');
   $('fTopic').innerHTML = ['AI product development'].concat(services.map(s => s.t), ['Not sure yet']).map(t => `<option>${t}</option>`).join('');
-  $('yr').textContent = new Date().getFullYear();
 
   /* ---------- scroll reveal, staggered within each group ---------- */
   for (const box of document.querySelectorAll('.head.rv, .ctarow.rv, .feature.rv, .whygrid > .rv, .contactgrid > div.rv')) {
