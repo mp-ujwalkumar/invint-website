@@ -1,0 +1,7 @@
+# Always revalidate HTML so new deploys show up straight away.
+# CSS and JS are versioned in index.html (?v=...), so they can be cached.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

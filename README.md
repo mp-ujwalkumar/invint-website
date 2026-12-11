@@ -31,3 +31,7 @@ Alternatively, Hostinger's built-in Git deployment (Websites > Manage > Advanced
 ## Before launch
 
 - The contact form does not send email yet. Connect it to a form service or a small PHP mail script on Hostinger.
+
+## Caching
+
+`index.html` loads `css/styles.css?v=...` and `js/main.js?v=...`. When you change the CSS or JS, bump the `v` value in `index.html` so visitors get the new files instead of a cached copy. `.htaccess` stops browsers from caching the HTML itself.
