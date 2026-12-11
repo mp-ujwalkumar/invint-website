@@ -220,14 +220,15 @@ a{color:inherit}
 .draftnote{font-size:13px;color:#7f8bb8;margin-top:14px}
 
 /* motion: hero entrance and scroll reveals (only when JS runs) */
-.js .in-1,.js .in-2,.js .in-3,.js .in-4,.js .in-5{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .in-1,.js .in-2,.js .in-3,.js .in-4,.js .in-5{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .js .in-2{animation-delay:.12s}
 .js .in-3{animation-delay:.24s}
 .js .in-4{animation-delay:.36s}
-.js .in-5{animation-delay:.5s;transform:translateY(40px) scale(.98)}
-@keyframes rise{to{opacity:1;transform:none}}
-.js .rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.on{opacity:1;translate:0 0}
+.js .in-5{animation-name:rise5;animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise5{from{opacity:0;transform:translateY(40px) scale(.98)}}
+.io .rv:not(.on){opacity:0;translate:0 28px}
+.io .rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 
 @media(max-width:1080px){
   .appbody{grid-template-columns:minmax(0,1fr) 240px}
@@ -267,9 +268,9 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .in-1,.js .in-2,.js .in-3,.js .in-4,.js .in-5{animation:none;opacity:1;transform:none}
-  .js .rv{opacity:1;translate:none;transition:none}
+  .io .rv,.io .rv:not(.on){opacity:1;translate:none;transition:none}
   #agentNet .edge{animation:none}
   .log li{animation:none}
   .card,.btn,.fill,.token,.stop{transition:none}
 }
-.js .card.rv{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .7s ease var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.io .card.rv{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .7s ease var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}

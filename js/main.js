@@ -88,20 +88,28 @@
   };
   const ro2 = new ResizeObserver(() => { if (stage >= 0) show(stage); });
   ro2.observe(route);
+  /* content is visible by default; it is only hidden for the reveal once the observer is confirmed working */
+  const root = document.documentElement;
+  const showAll = () => { document.querySelectorAll('.rv').forEach(el => el.classList.add('on')); play(); };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((ents) => {
+      if (!root.classList.contains('io')) {
+        /* first callback: mark what is already on screen, then arm the hiding */
+        for (const e of ents) if (e.isIntersecting && e.target !== route) e.target.classList.add('on');
+        root.classList.add('io');
+      }
       for (const e of ents) {
         if (!e.isIntersecting) continue;
         if (e.target === route) play();
         else e.target.classList.add('on');
         io.unobserve(e.target);
       }
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.25 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
     document.querySelectorAll('.rv').forEach(el => io.observe(el));
     io.observe(route);
+    setTimeout(() => { if (!root.classList.contains('io')) showAll(); }, 2500);
   } else {
-    document.querySelectorAll('.rv').forEach(el => el.classList.add('on'));
-    play();
+    showAll();
   }
 
   /* ---------- mobile menu ---------- */
@@ -200,8 +208,14 @@
     $('kAppr').textContent = step >= flow.length - 1 && !active ? '1 pending' : 'Not yet';
   };
   const HOP = 1100, REST = 700;
+  /* next frame, with a timer fallback for browsers or panes that pause animation frames */
+  const frame = (fn) => {
+    let done = false;
+    requestAnimationFrame((t) => { if (!done) { done = true; fn(t); } });
+    setTimeout(() => { if (!done) { done = true; fn(performance.now()); } }, 60);
+  };
   const tick = (now) => {
-    if (!geo) { requestAnimationFrame(tick); return; }
+    if (!geo) { frame(tick); return; }
     if (!t0) t0 = now;
     const f = flow[step], e = Math.max(0, now - t0);
     const pk = $('pk'), tip = $('pkTip');
@@ -227,15 +241,18 @@
         t0 = now; setK();
       }
     }
-    requestAnimationFrame(tick);
+    frame(tick);
   };
   const roNet = new ResizeObserver(drawNet);
   roNet.observe(net);
+  drawNet();
+  window.addEventListener('load', drawNet);
+  window.addEventListener('resize', drawNet);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     flow.slice().forEach(addLog); msgs = flow.length; step = flow.length - 1; setK();
     $('flowState').textContent = 'Completed';
   } else {
     setK();
-    requestAnimationFrame(tick);
+    frame(tick);
   }
 }
