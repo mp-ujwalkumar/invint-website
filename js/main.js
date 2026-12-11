@@ -88,29 +88,30 @@
   };
   const ro2 = new ResizeObserver(() => { if (stage >= 0) show(stage); });
   ro2.observe(route);
-  /* content is visible by default; it is only hidden for the reveal once the observer is confirmed working */
+  /* content is visible by default; it is only hidden for the reveal once the script is running */
   const root = document.documentElement;
-  const showAll = () => { document.querySelectorAll('.rv').forEach(el => el.classList.add('on')); play(); };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((ents) => {
-      if (!root.classList.contains('io')) {
-        /* first callback: mark what is already on screen, then arm the hiding */
-        for (const e of ents) if (e.isIntersecting && e.target !== route) e.target.classList.add('on');
-        root.classList.add('io');
-      }
-      for (const e of ents) {
-        if (!e.isIntersecting) continue;
-        if (e.target === route) play();
-        else e.target.classList.add('on');
-        io.unobserve(e.target);
-      }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-    document.querySelectorAll('.rv').forEach(el => io.observe(el));
-    io.observe(route);
-    setTimeout(() => { if (!root.classList.contains('io')) showAll(); }, 2500);
-  } else {
-    showAll();
-  }
+  /* reveal on scroll by measuring positions: works on scroll events and on a timer,
+     so it still works where observers or scroll events are paused */
+  let pending = [...document.querySelectorAll('.rv')], routeDone = false, poll = 0;
+  const check = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const line = vh * 0.9;
+    pending = pending.filter(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < line && r.bottom > 0) { el.classList.add('on'); return false; }
+      return true;
+    });
+    if (!routeDone) {
+      const r = route.getBoundingClientRect();
+      if (r.top < line && r.bottom > 0) { routeDone = true; play(); }
+    }
+    if (!pending.length && routeDone) { clearInterval(poll); window.removeEventListener('scroll', check); }
+  };
+  check();
+  root.classList.add('io');
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  if (pending.length || !routeDone) poll = setInterval(check, 250);
 
   /* ---------- mobile menu ---------- */
   const btn = $('menuBtn'), links = $('navLinks');
