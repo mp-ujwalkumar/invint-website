@@ -1,12 +1,33 @@
-# React + Vite
+# INVINT website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Static website for INVINT (Inventive Insights Technologies). No build step: plain HTML, CSS and JavaScript.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `index.html`: homepage
+- `css/styles.css`: all styles (brand colours are CSS variables at the top)
+- `js/main.js`: section content (services, features, steps), scroll animations, agent animation and contact form
 
-## Expanding the ESLint configuration
+To add a page, copy `index.html`, keep the header and footer, and link it from the nav.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local preview
+
+Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+
+## Deploying to Hostinger
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which uploads the site over FTP.
+Add these repository secrets in GitHub (Settings > Secrets and variables > Actions):
+
+| Secret | Where to find it in Hostinger hPanel |
+| --- | --- |
+| `FTP_SERVER` | Websites > Manage > Files > FTP Accounts (FTP IP or hostname) |
+| `FTP_USERNAME` | Same page |
+| `FTP_PASSWORD` | Same page (set or reset it there) |
+| `FTP_SERVER_DIR` | Optional. Folder to upload into, for example `public_html/` if the FTP account opens one level above it. Must end with `/`. |
+
+Alternatively, Hostinger's built-in Git deployment (Websites > Manage > Advanced > Git) can pull this repository into `public_html`.
+
+## Before launch
+
+- The contact form does not send email yet. Connect it to a form service or a small PHP mail script on Hostinger.

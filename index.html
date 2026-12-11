@@ -1,13 +1,165 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Invint</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVINT homepage draft</title>
+<meta name="claude:search" content="Homepage draft for INVINT, a company that builds AI products and Microsoft 365, SharePoint, Power Platform and Copilot solutions. White hero with a fine grid, then an animated example of AI agents passing messages to each other, then white sections whose cards slide in as you scroll. Includes services, why INVINT, how an engagement works, call to action, contact form and footer. Similar to a modern SaaS or technology consultancy landing page.">
+<meta name="description" content="INVINT builds AI products and modern Microsoft 365 solutions: SharePoint, Power Apps, Power Automate, Copilot and web development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=Sora:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap navrow">
+    <a class="mark" href="#top" aria-label="INVINT home">INV<span>I</span>NT</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#why">Why INVINT</a>
+      <a href="#process">How we work</a>
+      <a class="btn sm" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap herotext">
+    <h1 class="in-1">AI products and Microsoft solutions,<span>built for the way you work.</span></h1>
+    <p class="lead in-2">INVINT designs and builds AI-powered products, Copilot agents and Microsoft 365 solutions that take manual work off your team and put better information in front of it.</p>
+    <div class="ctas in-3">
+      <a class="btn" href="#contact">Book a discovery call</a>
+      <a class="btn ghost" href="#services">Explore services</a>
+    </div>
+    <ul class="strip in-4">
+      <li><b>AI products</b><span>Idea to launch</span></li>
+      <li><b>Microsoft 365</b><span>SharePoint to Copilot</span></li>
+      <li><b>Your tenant</b><span>Your data stays yours</span></li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+    <figure class="app in-5" aria-label="Illustrative example of AI agents working together on an invoice">
+      <div class="appbar"><i></i><i></i><i></i><span>Agent workspace</span></div>
+      <div class="appbody">
+        <aside class="side">
+          <b>Overview</b><b class="on">Agents</b><b>Workflows</b><b>Knowledge</b><b>Settings</b>
+        </aside>
+        <div class="main">
+          <div class="phead">
+            <div><b>Invoice processing</b><span>Five agents, one orchestrator</span></div>
+            <div class="legend"><i class="live"></i><span id="flowState">Running</span></div>
+          </div>
+          <div class="fig net"><svg id="agentNet" role="img" aria-label="Diagram of a Copilot orchestrator in the centre passing messages to intake, document, finance, approvals and Teams agents"></svg></div>
+          <div class="kpis">
+            <div><span>Current step</span><b id="kStep">1 of 7</b></div>
+            <div><span>Messages exchanged</span><b id="kMsgs">0</b></div>
+            <div><span>Human approvals</span><b id="kAppr">Not yet</b></div>
+          </div>
+        </div>
+        <aside class="agent">
+          <b>Agent activity</b>
+          <ol class="log" id="agentLog" aria-live="off"></ol>
+        </aside>
+      </div>
+      <figcaption>Illustrative example of an agent system we build</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band light lift" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What we build</h2>
+      <p>AI products from the ground up, and the Microsoft 365 solutions your teams use every day. One partner for both.</p>
+    </div>
+    <article class="feature rv">
+      <div>
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z"/></svg>
+        <h3>AI product development</h3>
+        <p>We design, build and launch AI-powered products: customer-facing apps, internal tools and platforms, from the first prototype to a secure, scalable release.</p>
+        <a class="more" href="#contact">Discuss your product <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <ul id="aiList"></ul>
+    </article>
+    <div class="cards" id="serviceCards"></div>
+  </div>
+</section>
+
+<section class="band navy" id="why">
+  <div class="wrap whygrid">
+    <div class="rv">
+      <h2>Built to be used, not just demoed</h2>
+      <p class="lead">Plenty of AI projects stall after the prototype. We design for the day after launch: clean data, clear ownership, and solutions your team can trust, run and extend.</p>
+    </div>
+    <ul class="feats" id="featList"></ul>
+  </div>
+</section>
+
+<section class="band light" id="process">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>How we work</h2>
+      <p>A clear route from question to result, with a checkpoint at every stage.</p>
+    </div>
+    <ol class="route" id="route"></ol>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap ctarow rv">
+    <h2>Have an idea for an AI product, or a process that needs fixing? Let's talk it through.</h2>
+    <a class="btn" href="#contact">Book a discovery call</a>
+  </div>
+</section>
+
+<section class="band light" id="contact">
+  <div class="wrap contactgrid">
+    <div class="rv">
+      <h2>Get in touch</h2>
+      <p class="lead dark">Tell us what you are working on. We reply within one business day.</p>
+      <dl class="info">
+        <dt>Email</dt><dd><a href="mailto:info@invint.in">info@invint.in</a></dd>
+        <dt>Office</dt><dd><address>SY:11 WeWork Krishe Emerald, Kondapur,<br>Laxmi Cyber City, Whitefields,<br>Hyderabad</address></dd>
+      </dl>
+    </div>
+    <form class="form rv" id="contactForm" novalidate>
+      <div class="two">
+        <label for="fName">Name<input id="fName" name="name" autocomplete="name" required></label>
+        <label for="fEmail">Work email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="fCompany">Company<input id="fCompany" name="company" autocomplete="organization"></label>
+      <label for="fTopic">Interested in<select id="fTopic" name="topic"></select></label>
+      <label for="fMsg">How can we help?<textarea id="fMsg" name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="formnote" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="mark" href="#top">INV<span>I</span>NT</a>
+      <p>AI products and Microsoft 365 solutions.</p>
+      <p class="faddr">SY:11 WeWork Krishe Emerald, Kondapur, Laxmi Cyber City, Whitefields, Hyderabad<br><a href="mailto:info@invint.in">info@invint.in</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a><a href="#why">Why INVINT</a><a href="#process">How we work</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="legal">&copy; <span id="yr"></span> Inventive Insights Technologies. All rights reserved.</p>
+  </div>
+  <p class="wrap draftnote">Draft preview: the example agent workspace is illustrative.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
 </html>
